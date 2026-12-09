@@ -22,9 +22,11 @@ Wait until Docker Desktop says it is running.
   Resources) if you will use the uniqueness check on human or mouse.
 * Disk: about 2.5 GB for the app, plus 0.02–0.8 GB per genome build.
 
-**2. Download this repository.** On the repository's GitHub page click
+**2. Download the app's branch of the repository.** Open the
+[`web-app` branch](https://github.com/DrierLab/fourCprimeR/tree/web-app)
+on GitHub (the default branch, `devel`, holds only the R package), click
 the green **Code** button → **Download ZIP**, and unzip it anywhere (or
-`git clone` it). The app's files are in the `web_app` folder. Keep them
+`git clone -b web-app https://github.com/DrierLab/fourCprimeR.git`). The app's files are in the `web_app` folder. Keep them
 together: each double-click file runs the script next to it.
 
 **3. Start the app.** In the `web_app` folder, double-click:
@@ -279,12 +281,16 @@ single multi-arch image to the GitHub container registry as
 Setup, once:
 
 The workflow is set up for this repository's layout (`PKG_DIR: .`, the
-package at the root; `web_app` and `.github` are in `.Rbuildignore`).
+package at the root). It lives on the `web-app` branch, which carries the
+package as well as `web_app/` and `.github/`; the default branch, `devel`,
+holds only the package, as Bioconductor requires. To bring package changes
+into the app, merge `devel` into `web-app` and push.
 
-1. Push a version tag, e.g. `git tag v1.0.0 && git push origin v1.0.0`.
+1. Push a version tag on a commit of the `web-app` branch, e.g.
+   `git tag v1.0.0 web-app && git push origin v1.0.0`.
    The workflow publishes tags `1.0.0`, `1.0` and `latest`. Pushes to
-   `devel` (or `main`) that touch the package or app publish tag `devel`
-   (or `main`); pull requests
+   `web-app` that touch the package or app publish tag `devel`; pull
+   requests
    build and test without publishing.
 2. Optional: run the workflow by hand (Actions → Docker image → Run
    workflow) with **genomes** set to `all` (or ids such as `hg38 mm39`) to

@@ -1,5 +1,11 @@
 # fourCprimeR
 
+> This is the `web-app` branch: the R package plus the web app
+> (`web_app/`) and the workflow that builds its Docker image. Package
+> development happens on the default branch,
+> [`devel`](https://github.com/DrierLab/fourCprimeR/tree/devel), which
+> holds only the package, as Bioconductor requires.
+
 Design reading and non-reading inverse-PCR primers for 4C-seq, and choose a
 pair of restriction enzymes that works for several viewpoints at once, so they
 can all be profiled from a single 4C template.
@@ -57,9 +63,10 @@ deployment (Hugging Face, ShinyProxy) are in
 
 ## Repository layout
 
-The R package is at the repository root (as Bioconductor requires). The
-web app is in `web_app/` and the workflow that builds its image is in
-`.github/workflows/`; both are excluded from the package build.
+The `devel` branch (the default) holds only the R package, as Bioconductor
+requires. This `web-app` branch holds the package plus the web app
+(`web_app/`) and the workflow that builds and tests its Docker image
+(`.github/workflows/`); `devel` is merged into it to update the app.
 
 ## Authors
 
