@@ -66,6 +66,17 @@ requires. This `web-app` branch holds the package plus the web app
 (`web_app/`) and the workflow that builds and tests its Docker image
 (`.github/workflows/`); `devel` is merged into it to update the app.
 
+## Citation
+
+If you use fourCprimeR, please cite:
+
+Haj-Yahia A, Abu Goush T, Hecht M, Drier Y (2026). fourCprimeR automates
+4C-seq primer and restriction enzyme pair design for efficient
+multi-viewpoint experiments. *bioRxiv*.
+<https://doi.org/10.64898/2026.12.11.773467>
+
+`citation("fourCprimeR")` gives the reference in BibTeX as well.
+
 ## Authors
 
 - Ameen Haj-Yahia ([GitHub](https://github.com/ameenhy),
